@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catálogo Mayorista — Tronsmart Parlantes 2025</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;600;800&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+  :root {
+    --bg: #0d0f14;
+    --surface: #14171f;
+    --card: #1a1e28;
+    --border: #252a38;
+    --accent: #f5a623;
+    --accent2: #e63946;
+    --text: #e8eaf0;
+    --muted: #7b8099;
+    --white: #ffffff;
+  }
+ 
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Barlow', sans-serif;
+    font-weight: 300;
+    line-height: 1.5;
+  }
+ 
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, #0d0f14 0%, #1a1e28 50%, #0d1520 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 40px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(245,166,35,0.12), transparent 70%);
+    pointer-events: none;
+  }
+  .brand-logo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 42px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--white);
+  }
+  .brand-logo span { color: var(--accent); }
+  .header-right { text-align: right; }
+  .catalog-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+  .catalog-sub {
+    font-size: 13px;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+ 
+  /* HERO BANNER */
+  .hero-banner {
+    background: linear-gradient(90deg, #0d0f14 30%, #1a1e28 100%);
+    padding: 28px 60px;
+    border-bottom: 2px solid var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .hero-tag {
+    background: var(--accent);
+    color: #000;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+  .hero-text {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px;
+    font-weight: 300;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+ 
+  /* SECTION LABEL */
+  .section-label {
+    padding: 50px 60px 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .section-label h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 26px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--white);
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+  .section-pill {
+    background: var(--accent2);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 2px;
+  }
+ 
+  /* GRID */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 2px;
+    padding: 0 60px 20px;
+  }
+  .grid-wide {
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+  }
+ 
+  /* PRODUCT CARD */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: border-color 0.2s;
+    position: relative;
+  }
+  .card:hover { border-color: var(--accent); }
+ 
+  .card-badge {
+    position: absolute;
+    top: 12px; left: 12px;
+    background: var(--accent2);
+    color: #fff;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    z-index: 2;
+  }
+  .card-badge.new { background: var(--accent); color: #000; }
+ 
+  .card-img {
+    background: #10131a;
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    overflow: hidden;
+  }
+  .card-img img {
+    max-height: 160px;
+    max-width: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 8px 24px rgba(0,0,0,0.6));
+    transition: transform 0.3s;
+  }
+  .card:hover .card-img img { transform: scale(1.04); }
+ 
+  .card-body {
+    padding: 20px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border-top: 1px solid var(--border);
+  }
+  .card-series {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+  }
+  .card-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 26px;
+    letter-spacing: 1px;
+    color: var(--white);
+    line-height: 1.1;
+  }
+  .card-tagline {
+    font-size: 12px;
+    color: var(--muted);
+    font-style: italic;
+  }
+ 
+  /* SPECS TABLE */
+  .specs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-top: 4px;
+  }
+  .spec-item {
+    background: var(--surface);
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .spec-label {
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .spec-value {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .spec-value.highlight { color: var(--accent); }
+ 
+  /* FEATURES */
+  .features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 2px;
+  }
+  .feat {
+    background: rgba(245,166,35,0.08);
+    border: 1px solid rgba(245,166,35,0.2);
+    color: var(--accent);
+    font-size: 10px;
+    letter-spacing: 1px;
+    padding: 3px 8px;
+    font-weight: 500;
+  }
+  .feat.red {
+    background: rgba(230,57,70,0.08);
+    border-color: rgba(230,57,70,0.2);
+    color: #e63946;
+  }
+  .feat.blue {
+    background: rgba(67,160,255,0.08);
+    border-color: rgba(67,160,255,0.2);
+    color: #43a0ff;
+  }
+ 
+  /* FOOTER */
+  .footer {
+    border-top: 1px solid var(--border);
+    margin: 60px 60px 0;
+    padding: 30px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-brand {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 20px;
+    letter-spacing: 3px;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+  .footer-note {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+  .footer-site {
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+ 
+  /* DIVIDER */
+  .spacer { height: 10px; }
+ 
+  @media print {
+    body { background: white; color: #111; }
+    .card { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+ 
+<!-- HEADER -->
+<header class="header">
+  <div class="brand-logo">TRONS<span>MART</span></div>
+  <div class="header-right">
+    <div class="catalog-title">Catálogo Mayorista · 2025</div>
+    <div class="catalog-sub">Línea Completa de Parlantes Bluetooth</div>
+  </div>
+</header>
+ 
+<div class="hero-banner">
+  <span class="hero-tag">DISTRIBUCIÓN MAYORISTA</span>
+  <span class="hero-text">Tecnología SoundPulse® · Bluetooth 5.3 · App Control · TuneConn® 100+ Parlantes</span>
+</div>
+ 
+ 
+<!-- ===================== PARTY SPEAKERS ===================== -->
+<div class="section-label">
+  <h2>Party Speakers</h2>
+  <span class="section-pill">Alta Potencia</span>
+</div>
+ 
+<div class="grid grid-wide">
+ 
+  <!-- HYTUNE S1 -->
+  <div class="card">
+    <span class="card-badge new">NUEVO 2025</span>
+    <div class="card-img">
+      <img src="https://www.tronsmart.com/modules/ps_mainmenu/img/a03cbc8d6a9b3cc3432358850acb8c6036db9430_Tronsmart_Hytune_S1_230.jpg"
+           onerror="this.src='https://cdn.tronsmart.com/img/hytune-s1.jpg'" alt="Hytune S1">
+    </div>
+    <div class="card-body">
+      <div class="card-series">Serie Hytune · PA System</div>
+      <div class="card-name">HYTUNE S1</div>
+      <div class="card-tagline">Sistema PA portátil todo-en-uno</div>
+      <div class="specs">
+        <div class="spec-item">
+          <span class="spec-label">Potencia</span>
+          <span class="spec-value highlight">200W</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">SPL Máx.</span>
+          <span class="spec-value">118 dB</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Batería</span>
+          <span class="spec-value">18 H</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Canales</span>
+          <span class="spec-value">2-Way</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Bluetooth</span>
+          <span class="spec-value">5.3</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Conexiones</span>
+          <span class="spec-value">8 entradas</span>
+        </div>
+      </div>
+      <div class="features">
+        <span class="feat red">Mic + Guitarra</span>
+        <span class="feat">Mezclador 3ch</span>
+        <span class="feat blue">APP Control</span>
+        <span class="feat">4 posiciones</span>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- HALO 300 -->
+  <div class="card">
+    <span class="card-badge">BEST SELLER</span>
+    <div class="card-img">
+      <img src="https://www.tronsmart.com/modules/ps_mainmenu/img/5dcf9ef26bd510407a9793834dc703a8badd6a50_300-5.png"
+           onerror="this.src=''" alt="Halo 300">
+    </div>
+    <div class="card-body">
+      <div class="card-series">Serie Halo · Party</div>
+      <div class="card-name">HALO 300</div>
+      <div class="card-tagline">Bajo retumbante, luces espectaculares</div>
+      <div class="specs">
+        <div class="spec-item">
+          <span class="spec-label">Potencia</span>
+          <span class="spec-value highlight">240W</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Woofer</span>
+          <span class="spec-value">20 cm</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Batería</span>
+          <span class="spec-value">Sí</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Agua</span>
+          <span class="spec-value">IPX4</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Bluetooth</span>
+          <span class="spec-value">5.3</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Soundstage</span>
+          <span class="spec-value">270°</span>
+        </div>
+      </div>
+      <div class="features">
+        <span class="feat red">Karaoke (Mic + Guitar)</span>
+        <span class="feat">5 modos LED</span>
+        <span class="feat blue">APP Control</span>
+        <span class="feat">USB Playback</span>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- BANG MAX -->
+  <div class="card">
+    <div class="card-img">
+      <img src="https://www.tronsmart.com/modules/ps_mainmenu/img/2fdf1f73d0953b07ceae5fa4a50430b5eda34881_Bang%20Max.png"
+           alt="Bang Max">
+    </div>
+    <div class="card-body">
+      <div class="card-series">Serie Bang · Party</div>
+      <div class="card-name">BANG MAX</div>
+      <div class="card-tagline">Boombox para fiestas grandes</div>
+      <div class="specs">
+        <div class="spec-item">
+          <span class="spec-label">Potencia</span>
+          <span class="spec-value highlight">130W</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Canales</span>
+          <span class="spec-value">2.2-ch / 3-way</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Batería</span>
+          <span class="spec-value">24 H</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Agua</span>
+          <span class="spec-value">IPX6</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Bluetooth</span>
+          <span class="spec-value">5.3 · 18m</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Peso</span>
+          <span class="spec-value">5.98 kg</span>
+        </div>
+      </div>
+      <div class="features">
+        <span class="feat red">Mic + Guitarra</span>
+        <span class="feat">TuneConn 100+</span>
+        <span class="feat blue">Power Bank USB</span>
+        <span class="feat">7 colores LED</span>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- BANG 2 -->
+  <div class="card">
+    <div class="card-img">
+      <img src="https://www.tronsmart.com/modules/ps_mainmenu/img/b34067adcfa4de9866e72ea51b58e1e4bd4b292a_Tronsmart%20Bang%202.jpg"
+           alt="Bang 2">
+    </div>
+    <div class="card-body">
+      <div class="card-series">Serie Bang · Party</div>
+      <div class="card-name">BANG 2</div>
+      <div class="card-tagline">Fiesta portátil con correa desmontable</div>
+      <div class="specs">
+        <div class="spec-item">
+          <span class="spec-label">Potencia</span>
+          <span class="spec-value highlight">90W</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">SPL Máx.</span>
+          <span class="spec-value">105 dB</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Batería</span>
+          <span class="spec-value">26 H</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Agua</span>
+          <span class="spec-value">IPX6</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Canales</span>
+          <span class="spec-value">2.1-ch</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Bluetooth</span>
+          <span class="spec-value">5.3</span>
+        </div>
+      </div>
+      <div class="features">
+        <span class="feat">Correa desmontable</span>
+        <span class="feat blue">TWS Stereo</span>
+        <span class="feat">TuneConn 100+</span>
+        <span class="feat red">Power Bank</span>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- HALO 200 -->
+  <div class="card">
+    <div class="card-img">
+      <img src="https://www.tronsmart.com/modules/ps_mainmenu/img/b2944d8efb47567b7bbe1817c7e28f79b742a322_Halo%20200-.png"
+           alt="Halo 200">
+    </div>
+    <div class="card-body">
+      <div class="card-series">Serie Halo · Karaoke</div>
+      <div class="card-name">HALO 200</div>
+      <div class="card-tagline">El rey del karaoke portátil</div>
+      <div class="specs">
+        <div class="spec-item">
+          <span class="spec-label">Potencia</span>
+          <span class="spec-value highlight">120W</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Canales</span>
+          <span class="spec-value">3-Way</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Batería</span>
+          <span class="spec-value">24 H</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Bluetooth</span>
+          <span class="spec-value">5.3</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">LEDs</span>
+          <span class="spec-value">Sincronizados</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">TuneConn</span>
+          <span class="spec-value">100+ parlantes</span>
+        </div>
+      </div>
+      <div class="features">
+        <span class="feat red">Karaoke (Mic + Guitar)</span>
+        <span class="feat blue">TWS Stereo</span>
+        <span class="feat">6 modos EQ</span>
+        <span class="feat">APP Control</span>
+      </div>
+    </div>
+  </div>
+ 
+</div><!-- /grid -->
+ 
+ 
+<!-- ===================== PORTABLE ===================== -->
+<div class="section-label">
+  <h2>Parlantes Portátiles</h2>
+  <span class="section-pill">Outdoor</span>
+</div>
+ 
+<div class="grid">
+ 
+  <!-- T8 -->
+  <div class="card">
+    <span class="card-badge">RECOMENDADO</span>
+    <div class="card-img">
+      <img src="https://www.tronsmart.com/modules/ps_mainmenu/img/89f248b52b969a476e14765d7dd7cd19e09a1e66_Tronsmart%20T8%20Portable%20Speaker-black%20(4).jpg"
+           alt="T8">
+    </div>
+    <div class="card-body">
+      <div class="card-series">Serie T · Outdoor</div>
+      <div class="card-name">T8</div>
+      <div class="card-tagline">360° de inmersión total al aire libre</div>
+      <div class="specs">
+        <div class="spec-item">
+          <span class="spec-label">Potencia</span>
+          <span class="spec-value highlight">40W</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Canales</span>
+          <span class="spec-value">2.1-ch</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Batería</span>
+          <span class="spec-value">18 H</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Agua</span>
+          <span class="spec-value">IPX7</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Bluetooth</span>
+          <span class="spec-value">5.3</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Radiadores</span>
+          <span class="spec-value">Doble pasivo</span>
+        </div>
+      </div>
+      <div class="features">
+        <span class="feat">360° Sound</span>
+        <span class="feat blue">TWS Stereo</span>
+        <span class="feat">Control de rueda</span>
+        <span class="feat red">SoundPulse®</span>
+        <span class="feat">MicroSD</span>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- T8 MINI -->
+  <div class="card">
+    <div class="card-img">
+      <img src="https://www.tronsmart.com/modules/ps_mainmenu/img/f14c149bf36d6da97c0d31af57170d4ab941f3a2_Tronsmart%20T8%20mini-2.png"
+           alt="T8 Mini">
+    </div>
+    <div class="card-body">
+      <div class="card-series">Serie T · Compacto</div>
+      <div class="card-name">T8 MINI</div>
+      <div class="card-tagline">Gran sonido 360° en tamaño compacto</div>
+      <div class="specs">
+        <div class="spec-item">
+          <span class="spec-label">Potencia</span>
+          <span class="spec-value highlight">20W</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Radiadores</span>
+          <span class="spec-value">Doble pasivo</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Batería</span>
+          <span class="spec-value">20 H</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Agua</span>
+          <span class="spec-value">IPX7</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Bluetooth</span>
+          <span class="spec-value">5.3</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Asistente de voz</span>
+          <span class="spec-value">Sí</span>
+        </div>
+      </div>
+      <div class="features">
+        <span class="feat">360° Sound</span>
+        <span class="feat blue">APP EQ</span>
+        <span class="feat">Micro integrado</span>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- TRIP 2 -->
+  <div class="card">
+    <div class="card-img">
+      <img src="https://www.tronsmart.com/modules/ps_mainmenu/img/4d59926bd3433a2aa116ee57e10bd6620d92f895_Tronsmart%20Trip%203.png"
+           alt="Trip 2">
+    </div>
+    <div class="card-body">
+      <div class="card-series">Serie Trip · Ultra-portátil</div>
+      <div class="card-name">TRIP 2</div>
+      <div class="card-tagline">Clip para mochila, colores vibrantes</div>
+      <div class="specs">
+        <div class="spec-item">
+          <span class="spec-label">Driver</span>
+          <span class="spec-value highlight">42mm</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Bajo</span>
+          <span class="spec-value">+20% más profundo</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Batería</span>
+          <span class="spec-value">20 H</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Agua</span>
+          <span class="spec-value">IPX7</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Colores</span>
+          <span class="spec-value">Negro/Azul/Gris/Rojo</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Bluetooth</span>
+          <span class="spec-value">5.3</span>
+        </div>
+      </div>
+      <div class="features">
+        <span class="feat">Clip + Asa</span>
+        <span class="feat blue">APP EQ</span>
+        <span class="feat">Asistente voz</span>
+        <span class="feat red">SoundPulse®</span>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- MIRTUNE S100 -->
+  <div class="card">
+    <div class="card-img">
+      <img src="https://www.tronsmart.com/modules/ps_mainmenu/img/603937a9895ea3d4d78a914d0a4fc71029ec740d_Tronsmart%20Mirtune%20S100.png"
+           alt="Mirtune S100">
+    </div>
+    <div class="card-body">
+      <div class="card-series">Mirtune · Outdoor</div>
+      <div class="card-name">MIRTUNE S100</div>
+      <div class="card-tagline">Audio rico y detallado en exterior</div>
+      <div class="specs">
+        <div class="spec-item">
+          <span class="spec-label">Potencia</span>
+          <span class="spec-value highlight">50W</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Canales</span>
+          <span class="spec-value">Subwoofer 30W + Tweeter 10W×2</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Batería</span>
+          <span class="spec-value">20 H</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Agua</span>
+          <span class="spec-value">IPX7</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Asa</span>
+          <span class="spec-value">Retráctil</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Bluetooth</span>
+          <span class="spec-value">5.3</span>
+        </div>
+      </div>
+      <div class="features">
+        <span class="feat red">Power Bank USB</span>
+        <span class="feat blue">TWS Stereo</span>
+        <span class="feat">SoundPulse®</span>
+        <span class="feat">APP EQ</span>
+      </div>
+    </div>
+  </div>
+ 
+</div><!-- /grid portable -->
+ 
+ 
+<!-- ===================== HOME AUDIO ===================== -->
+<div class="section-label">
+  <h2>Home Audio</h2>
+  <span class="section-pill">Interior</span>
+</div>
+ 
+<div class="grid">
+ 
+  <!-- FIITUNE X30 -->
+  <div class="card">
+    <span class="card-badge new">HI-RES</span>
+    <div class="card-img">
+      <img src="https://www.tronsmart.com/modules/ps_mainmenu/img/1b3153564919a00fe28f642d61665ab850015453_Tronsmart%20Fiitune%20X30%20home%20audio.jpg"
+           alt="Fiitune X30">
+    </div>
+    <div class="card-body">
+      <div class="card-series">Fiitune · Premium Home</div>
+      <div class="card-name">FIITUNE X30</div>
+      <div class="card-tagline">Certificado Hi-Res · Sonido de concierto</div>
+      <div class="specs">
+        <div class="spec-item">
+          <span class="spec-label">Potencia</span>
+          <span class="spec-value highlight">80W</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Canales</span>
+          <span class="spec-value">3-ch (Sub+Mid×2+Tweet×2)</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Batería</span>
+          <span class="spec-value">14 H</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Cert.</span>
+          <span class="spec-value">Hi-Res Audio</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Asa</span>
+          <span class="spec-value">Integrada</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Diseño</span>
+          <span class="spec-value">Minimalista</span>
+        </div>
+      </div>
+      <div class="features">
+        <span class="feat red">Hi-Res Certified</span>
+        <span class="feat blue">APP Control</span>
+        <span class="feat">Patio / Cocina</span>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- T6 MAX -->
+  <div class="card">
+    <div class="card-img">
+      <img src="https://www.tronsmart.com/modules/ps_mainmenu/img/3f5d430c53eb038343ab6cb25c226341688b35b0_T6%20Max.png"
+           alt="T6 Max">
+    </div>
+    <div class="card-body">
+      <div class="card-series">Serie T · Home</div>
+      <div class="card-name">T6 MAX</div>
+      <div class="card-tagline">Potencia en casa con SoundPulse®</div>
+      <div class="specs">
+        <div class="spec-item">
+          <span class="spec-label">Potencia</span>
+          <span class="spec-value highlight">60W</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Tecnología</span>
+          <span class="spec-value">SoundPulse®</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Batería</span>
+          <span class="spec-value">15 H</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Agua</span>
+          <span class="spec-value">IPX5</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Bluetooth</span>
+          <span class="spec-value">5.3</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Entradas</span>
+          <span class="spec-value">AUX / MicroSD</span>
+        </div>
+      </div>
+      <div class="features">
+        <span class="feat">TWS Stereo</span>
+        <span class="feat blue">APP EQ</span>
+        <span class="feat red">SoundPulse®</span>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- MEGA PRO -->
+  <div class="card">
+    <div class="card-img">
+      <img src="https://www.tronsmart.com/modules/ps_mainmenu/img/15c1d947c7832a950d5792d19ed72ca7ff0cdef7_Mega%20Pro.png"
+           alt="Mega Pro">
+    </div>
+    <div class="card-body">
+      <div class="card-series">Mega · Home</div>
+      <div class="card-name">MEGA PRO</div>
+      <div class="card-tagline">Diseño cilíndrico · Sonido envolvente</div>
+      <div class="specs">
+        <div class="spec-item">
+          <span class="spec-label">Potencia</span>
+          <span class="spec-value highlight">60W</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Tecnología</span>
+          <span class="spec-value">SoundPulse®</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Batería</span>
+          <span class="spec-value">15 H</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Agua</span>
+          <span class="spec-value">IPX4</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Asistente</span>
+          <span class="spec-value">Siri / Alexa</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Entradas</span>
+          <span class="spec-value">AUX / MicroSD / USB</span>
+        </div>
+      </div>
+      <div class="features">
+        <span class="feat">360° Sound</span>
+        <span class="feat blue">TuneConn</span>
+        <span class="feat">Asistente voz</span>
+      </div>
+    </div>
+  </div>
+ 
+</div><!-- /grid home -->
+ 
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-brand">TRONSMART</div>
+  <div class="footer-note">Todos los modelos incluyen App Tronsmart (iOS & Android) · Garantía oficial de marca</div>
+  <div class="footer-site">www.tronsmart.com</div>
+</footer>
+<div class="spacer" style="height:40px"></div>
+ 
+</body>
+</html>
